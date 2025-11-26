@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <style>
+        body { font-family: Arial; max-width: 900px; margin: 20px auto; }
+        .container { display: flex; flex-direction: column; gap: 5px; }
+        .form-box { padding: 10px; border: 1px solid #ccc; background:#f9f9f9; }
+        input { display:block; margin:5px 0; width:100%; }
+        button { padding:5px 10px; margin-right:5px; }
+        table { width:100%; border-collapse:collapse; margin-top:10px; }
+        th, td { border:1px solid #888; padding:5px; text-align:left; }
+        .prompt { background:#c9ff96; padding:5px; font-weight:bold; }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    {% if prompt %}
+    <div class="prompt">{{ prompt }}</div>
+    {% endif %}
+
+    <!-- SINGLE FORM FOR ALL ACTIONS -->
+    <form method="POST" class="form-box">
+        <label>ISBN:<input type="text" name="isbn" value="{{ form[0] if form else '' }}" required></label>
+        <label>Title:<input type="text" name="title" value="{{ form[1] if form else '' }}"></label>
+        <label>Copyright:<input type="text" name="copyright" value="{{ form[2] if form else '' }}"></label>
+        <label>Edition:<input type="text" name="edition" value="{{ form[3] if form else '' }}"></label>
+        <label>Price:<input type="number" name="price" value="{{ form[4] if form else '' }}"></label>
+        <label>Quantity:<input type="number" name="quantity" value="{{ form[5] if form else '' }}"></label>
+
+        <!-- Buttons for all actions -->
+        <button formaction="/search" type="submit">SEARCH</button>
+        <button formaction="/add" type="submit">ADD</button>
+        <button formaction="/edit" type="submit">EDIT</button>
+        <button formaction="/delete" type="submit">DELETE</button>
+    </form>
+
+    <table>
+        <tr>
+            <th>ISBN</th><th>Title</th><th>Copyright</th>
+            <th>Edition</th><th>Price</th><th>Qty</th><th>Total</th>
+        </tr>
+        {% for b in books %}
+        <tr>
+            <td>{{ b[0] }}</td><td>{{ b[1] }}</td><td>{{ b[2] }}</td>
+            <td>{{ b[3] }}</td><td>{{ "%.2f"|format(b[4]) }}</td>
+            <td>{{ b[5] }}</td><td>{{ "%.2f"|format(b[6]) }}</td>
+        </tr>
+        {% endfor %}
+
+        <!-- TOTAL ROW -->
+        <tr style="font-weight:bold; background:#f2f2f2;">
+            <td colspan="5" style="text-align:right;">TOTAL:</td>
+            <td>{{ total_books }}</td>
+            <td>{{ "%.2f"|format(grand_total) }}</td>
+        </tr>
+    </table>
+
+</div>
+</body>
+</html>
